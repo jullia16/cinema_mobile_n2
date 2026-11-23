@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  name      String?
+  password  String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  tickets   Ticket[]
+}
+
+model Movie {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  duration    Int
+  genre       String
+  rating      String    @default("L")
+  startDate   DateTime?
+  endDate     DateTime?
+  sessions    Session[]
+  createdAt   DateTime  @default(now())
+}
+
+model Room {
+  id        Int       @id @default(autoincrement())
+  number    Int       @default(0)
+  name      String?
+  capacity  Int
+  sessions  Session[]
+  createdAt DateTime  @default(now())
+}
+
+model Session {
+  id        Int       @id @default(autoincrement())
+  date      DateTime
+  price     Float
+  movieId   Int
+  movie     Movie     @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  roomId    Int
+  room      Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  tickets   Ticket[]
+  createdAt DateTime  @default(now())
+}
+
+model Ticket {
+  id         Int      @id @default(autoincrement())
+  seatNumber Int
+  type       String   @default("INTEIRA")
+  price      Float    @default(0)
+  sessionId  Int
+  session    Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId     Int?
+  user       User?    @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+}
+model Food {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  category    String
+  price       Float
+  available   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}

@@ -1,0 +1,58 @@
+body {
+  background-color: var(--bs-tertiary-bg);
+  min-height: 100vh;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1a1d29 0%, #3b1f4a 55%, #6b2a3a 100%);
+}
+
+.bg-orange {
+  background-color: #fd7e14;
+}
+
+.movie-card,
+.stat-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.movie-card:hover,
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Mapa de assentos do modal de venda */
+.screen-bar {
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--bs-secondary-color);
+  border-top: 4px solid var(--bs-primary);
+  border-radius: 50% 50% 0 0 / 12px 12px 0 0;
+  padding-top: 4px;
+}
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.seat {
+  padding: 4px 0;
+  font-size: 0.75rem;
+}
+.legend {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+
+/* Item que está sendo editado no formulário */
+.editing-item {
+  outline: 2px solid var(--bs-warning);
+  outline-offset: 2px;
+}
