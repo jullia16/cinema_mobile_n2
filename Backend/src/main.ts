@@ -23,6 +23,9 @@ async function bootstrap() {
     .addTag('rooms')
     .addTag('sessions')
     .addTag('tickets')
+    .addTag('foods')
+    .addTag('orders')
+    .addTag('notifications')
     .addBearerAuth(
       {
         type: 'http',

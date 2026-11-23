@@ -2,18 +2,25 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateMovieDto } from './dto/create-movie.dto';
 import { UpdateMovieDto } from './dto/update-movie.dto';
+import { NotificationsService } from '../notifications/notifications.service';
 
 @Injectable()
 export class MoviesService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private notifications: NotificationsService,
+  ) {}
 
-  create(dto: CreateMovieDto) {
+  async create(dto: CreateMovieDto) {
     const startDate = dto.startDate ? new Date(dto.startDate) : undefined;
     const endDate = dto.endDate ? new Date(dto.endDate) : undefined;
     if (startDate && endDate && endDate < startDate) {
       throw new BadRequestException('A data final de exibição deve ser posterior à inicial');
     }
-    return this.prisma.movie.create({ data: { ...dto, startDate, endDate } });
+    const movie = await this.prisma.movie.create({ data: { ...dto, startDate, endDate } });
+    // publica o evento no Kafka; o consumidor gera a notificação para o app mobile
+    await this.notifications.publishMovieCreated(movie);
+    return movie;
   }
 
   findAll() {

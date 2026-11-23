@@ -2,6 +2,7 @@ import { Injectable, BadRequestException, NotFoundException } from '@nestjs/comm
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateTicketDto } from './dto/create-ticket.dto';
 import { UpdateTicketDto } from './dto/update-ticket.dto';
+import { BuyTicketsDto } from './dto/buy-tickets.dto';
 
 @Injectable()
 export class TicketsService {
@@ -35,6 +36,62 @@ export class TicketsService {
     return this.prisma.ticket.create({
       data: { ...dto, price },
       include: { session: { include: { movie: true, room: true } } },
+    });
+  }
+
+  /** Compra de vários assentos de uma vez, vinculados ao usuário logado. Tudo ou nada. */
+  async buy(userId: number, dto: BuyTicketsDto) {
+    const seatNumbers = dto.seats.map((s) => s.seatNumber);
+    if (new Set(seatNumbers).size !== seatNumbers.length) {
+      throw new BadRequestException('Há assentos repetidos na compra');
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const session = await tx.session.findUnique({
+        where: { id: dto.sessionId },
+        include: { room: true },
+      });
+      if (!session) throw new BadRequestException('Sessão inexistente');
+      if (session.date.getTime() < Date.now()) {
+        throw new BadRequestException('Esta sessão já aconteceu');
+      }
+
+      const invalid = seatNumbers.filter((n) => n < 1 || n > session.room.capacity);
+      if (invalid.length) {
+        throw new BadRequestException(`Assento inválido. Escolha entre 1 e ${session.room.capacity}`);
+      }
+
+      const taken = await tx.ticket.findMany({
+        where: { sessionId: dto.sessionId, seatNumber: { in: seatNumbers } },
+        select: { seatNumber: true },
+      });
+      if (taken.length) {
+        const list = taken.map((t) => t.seatNumber).join(', ');
+        throw new BadRequestException(`Assento(s) já comprado(s): ${list}`);
+      }
+
+      return Promise.all(
+        dto.seats.map((seat) =>
+          tx.ticket.create({
+            data: {
+              sessionId: dto.sessionId,
+              seatNumber: seat.seatNumber,
+              type: seat.type,
+              price: seat.type === 'MEIA' ? session.price / 2 : session.price,
+              userId,
+            },
+            include: { session: { include: { movie: true, room: true } } },
+          }),
+        ),
+      );
+    });
+  }
+
+  findMine(userId: number) {
+    return this.prisma.ticket.findMany({
+      where: { userId },
+      include: { session: { include: { movie: true, room: true } } },
+      orderBy: { createdAt: 'desc' },
     });
   }
 

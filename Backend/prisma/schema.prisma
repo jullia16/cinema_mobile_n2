@@ -14,7 +14,8 @@ model User {
   password  String
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
-  tickets   Ticket[]
+  tickets    Ticket[]
+  foodOrders FoodOrder[]
 }
 
 model Movie {
@@ -70,4 +71,37 @@ model Food {
   price       Float
   available   Boolean  @default(true)
   createdAt   DateTime @default(now())
+  orderItems  FoodOrderItem[]
+}
+
+// Pedido de lanches/combos feito pelo usuário no app mobile
+model FoodOrder {
+  id        Int             @id @default(autoincrement())
+  userId    Int?
+  user      User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  total     Float
+  items     FoodOrderItem[]
+  createdAt DateTime        @default(now())
+}
+
+model FoodOrderItem {
+  id        Int       @id @default(autoincrement())
+  orderId   Int
+  order     FoodOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  foodId    Int?
+  food      Food?     @relation(fields: [foodId], references: [id], onDelete: SetNull)
+  // nome e preço copiados no momento da compra (o cardápio pode mudar depois)
+  name      String
+  unitPrice Float
+  quantity  Int
+}
+
+// Notificações geradas pelo consumidor Kafka (ex.: filme novo em cartaz)
+model Notification {
+  id        Int      @id @default(autoincrement())
+  type      String
+  title     String
+  body      String
+  movieId   Int?
+  createdAt DateTime @default(now())
 }
