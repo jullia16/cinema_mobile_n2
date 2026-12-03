@@ -49,4 +49,6 @@ export const ordersApi = {
 
 export const notificationsApi = {
   list: (afterId = 0) => api.get<AppNotification[]>(`/notifications?afterId=${afterId}`),
+  remove: (id: number) => api.delete(`/notifications/${id}`),
+  removeAll: () => api.delete<{ deleted: number }>('/notifications'),
 };

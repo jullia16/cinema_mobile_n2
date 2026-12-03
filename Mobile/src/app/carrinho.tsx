@@ -14,7 +14,7 @@ export default function CartScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   if (cart.items.length === 0) {
-    return <EmptyState emoji="🛒" title="Seu pedido está vazio" subtitle="Adicione lanches e combos na aba Lanches." />;
+    return <EmptyState title="Seu pedido está vazio" subtitle="Adicione lanches e combos na aba Lanches." />;
   }
 
   const checkout = async () => {
@@ -23,7 +23,7 @@ export default function CartScreen() {
       const order = await ordersApi.create(cart.items.map((i) => ({ foodId: i.food.id, quantity: i.quantity })));
       cart.clear();
       Alert.alert(
-        'Pedido confirmado! 🍿',
+        'Pedido confirmado!',
         `Pedido #${order.id} · ${formatMoney(order.total)}\nRetire no balcão da bomboniere.`,
         [{ text: 'Ver pedidos', onPress: () => router.dismissTo('/compras') }],
       );

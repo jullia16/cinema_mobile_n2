@@ -46,8 +46,8 @@ export default function MovieScreen() {
             <RatingBadge rating={movie.rating} />
             <Text style={styles.meta}>{ratingLabel(movie.rating)}</Text>
           </View>
-          <Text style={styles.meta}>🎭 {movie.genre}</Text>
-          <Text style={styles.meta}>⏱️ {formatDuration(movie.duration)}</Text>
+          <Text style={styles.meta}>{movie.genre}</Text>
+          <Text style={styles.meta}>{formatDuration(movie.duration)}</Text>
         </View>
       </View>
 

@@ -8,7 +8,6 @@ const TOKEN_KEY = 'cineapp.token';
 
 interface AuthContextValue {
   user: User | null;
-  /** true enquanto lê o token salvo no aparelho na abertura do app */
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
@@ -27,7 +26,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await SecureStore.deleteItemAsync(TOKEN_KEY);
   }, []);
 
-  // restaura a sessão salva no aparelho
   useEffect(() => {
     setUnauthorizedHandler(() => void logout());
     (async () => {
@@ -38,7 +36,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(await authApi.me());
         }
       } catch (err) {
-        // token expirado/inválido: volta para o login. Sem rede: mantém o token para tentar depois.
         if (err instanceof ApiError && err.status === 401) await logout();
         else setAuthToken(null);
       } finally {

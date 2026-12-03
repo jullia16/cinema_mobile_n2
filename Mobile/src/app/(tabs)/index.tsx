@@ -52,7 +52,7 @@ export default function MoviesScreen() {
           <TextInput
             value={search}
             onChangeText={setSearch}
-            placeholder="🔍  Buscar filme"
+            placeholder="Buscar filme"
             placeholderTextColor={colors.textMuted}
             style={styles.search}
           />
@@ -67,7 +67,7 @@ export default function MoviesScreen() {
         </View>
       }
       ListEmptyComponent={
-        <EmptyState emoji="🎞️" title="Nenhum filme encontrado" subtitle={search || genre ? 'Tente outro filtro.' : undefined} />
+        <EmptyState title="Nenhum filme encontrado" subtitle={search || genre ? 'Tente outro filtro.' : undefined} />
       }
       ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
       renderItem={({ item }) => {

@@ -1,5 +1,3 @@
-// Formatos devolvidos pela API (Backend NestJS). Datas chegam como string ISO.
-
 export interface User {
   id: number;
   name: string | null;

@@ -2,10 +2,6 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { errorMessage } from '../api/client';
 
-/**
- * Carrega dados da API sempre que a tela ganha foco.
- * `refresh` é usado no "puxar para atualizar".
- */
 export function useApi<T>(loader: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -30,7 +26,6 @@ export function useApi<T>(loader: () => Promise<T>) {
   useFocusEffect(
     useCallback(() => {
       void load(data === null ? 'initial' : 'silent');
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [load]),
   );
 

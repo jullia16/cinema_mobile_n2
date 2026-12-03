@@ -27,7 +27,7 @@ export default function PurchasesScreen() {
         {(['ingressos', 'lanches'] as const).map((t) => (
           <Pressable key={t} onPress={() => setTab(t)} style={[styles.segment, tab === t && styles.segmentActive]}>
             <Text style={[styles.segmentText, tab === t && { color: colors.primaryText }]}>
-              {t === 'ingressos' ? `🎟️ Ingressos (${data?.tickets.length ?? 0})` : `🍿 Lanches (${data?.orders.length ?? 0})`}
+              {t === 'ingressos' ? `Ingressos (${data?.tickets.length ?? 0})` : `Lanches (${data?.orders.length ?? 0})`}
             </Text>
           </Pressable>
         ))}
@@ -40,7 +40,7 @@ export default function PurchasesScreen() {
           contentContainerStyle={styles.list}
           refreshControl={refreshControl}
           ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
-          ListEmptyComponent={<EmptyState emoji="🎟️" title="Você ainda não comprou ingressos" subtitle="Escolha uma sessão na aba Sessões." />}
+          ListEmptyComponent={<EmptyState title="Você ainda não comprou ingressos" subtitle="Escolha uma sessão na aba Sessões." />}
           renderItem={({ item }) => <TicketCard ticket={item} />}
         />
       ) : (
@@ -50,7 +50,7 @@ export default function PurchasesScreen() {
           contentContainerStyle={styles.list}
           refreshControl={refreshControl}
           ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
-          ListEmptyComponent={<EmptyState emoji="🍿" title="Nenhum pedido de lanche" subtitle="Peça combos na aba Lanches." />}
+          ListEmptyComponent={<EmptyState title="Nenhum pedido de lanche" subtitle="Peça combos na aba Lanches." />}
           renderItem={({ item }) => <OrderCard order={item} />}
         />
       )}

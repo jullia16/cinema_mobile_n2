@@ -8,14 +8,6 @@ import { formatMoney } from '../../format';
 import { useApi } from '../../hooks/useApi';
 import { colors, radius, spacing } from '../../theme';
 
-const CATEGORY_EMOJI: Record<string, string> = {
-  Combo: '🍿🥤',
-  Pipoca: '🍿',
-  Bebida: '🥤',
-  Doce: '🍫',
-  Salgado: '🌭',
-};
-
 // combos primeiro
 const CATEGORY_ORDER = ['Combo', 'Pipoca', 'Bebida', 'Doce', 'Salgado'];
 
@@ -63,13 +55,12 @@ export default function FoodsScreen() {
             </ScrollView>
           ) : undefined
         }
-        ListEmptyComponent={<EmptyState emoji="🍿" title="Nenhum lanche disponível" />}
+        ListEmptyComponent={<EmptyState title="Nenhum lanche disponível" />}
         ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
         renderItem={({ item }) => {
           const qty = cart.quantityOf(item.id);
           return (
             <View style={[styles.card, item.category === 'Combo' && styles.combo]}>
-              <Text style={styles.emoji}>{CATEGORY_EMOJI[item.category] ?? '🍽️'}</Text>
               <View style={{ flex: 1 }}>
                 {item.category === 'Combo' ? <Text style={styles.comboTag}>COMBO</Text> : null}
                 <Text style={styles.name}>{item.name}</Text>
@@ -125,7 +116,6 @@ const styles = StyleSheet.create({
   },
   combo: { borderColor: colors.accent },
   comboTag: { color: colors.accent, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
-  emoji: { fontSize: 30, width: 48, textAlign: 'center' },
   name: { color: colors.text, fontSize: 16, fontWeight: '700' },
   description: { color: colors.textMuted, fontSize: 13, marginTop: 2 },
   price: { color: colors.text, fontWeight: '800', marginTop: spacing.xs },

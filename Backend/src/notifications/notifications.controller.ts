@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { NotificationsService } from './notifications.service';
 
@@ -13,5 +13,18 @@ export class NotificationsController {
   findAll(@Query('afterId') afterId?: string) {
     const parsed = Number(afterId);
     return this.notificationsService.findAll(Number.isInteger(parsed) && parsed > 0 ? parsed : 0);
+  }
+
+  @Delete()
+  @ApiOperation({ summary: 'Excluir todas as notificações' })
+  removeAll() {
+    return this.notificationsService.removeAll();
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'Excluir uma notificação' })
+  async remove(@Param('id', ParseIntPipe) id: number) {
+    await this.notificationsService.remove(id);
   }
 }

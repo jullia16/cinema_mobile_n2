@@ -1,4 +1,4 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { Movie } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { KafkaService } from '../messaging/kafka.service';
@@ -72,5 +72,15 @@ export class NotificationsService implements OnModuleInit {
       orderBy: { id: 'desc' },
       take: 50,
     });
+  }
+
+  async remove(id: number) {
+    const { count } = await this.prisma.notification.deleteMany({ where: { id } });
+    if (count === 0) throw new NotFoundException(`Notificação ${id} não encontrada`);
+  }
+
+  async removeAll() {
+    const { count } = await this.prisma.notification.deleteMany();
+    return { deleted: count };
   }
 }

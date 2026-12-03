@@ -84,17 +84,15 @@ export function Loading() {
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <View style={styles.center}>
-      <Text style={styles.emoji}>⚠️</Text>
       <Text style={styles.centerText}>{message}</Text>
       {onRetry ? <Button title="Tentar novamente" onPress={onRetry} style={{ marginTop: spacing.lg }} /> : null}
     </View>
   );
 }
 
-export function EmptyState({ emoji, title, subtitle }: { emoji: string; title: string; subtitle?: string }) {
+export function EmptyState({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <View style={styles.center}>
-      <Text style={styles.emoji}>{emoji}</Text>
       <Text style={[styles.centerText, { color: colors.text, fontWeight: '600' }]}>{title}</Text>
       {subtitle ? <Text style={styles.centerText}>{subtitle}</Text> : null}
     </View>
@@ -134,7 +132,6 @@ export function Poster({ title, size = 'md' }: { title: string; size?: 'md' | 'l
   return (
     <View style={[styles.poster, dims, { backgroundColor: palette[hash % palette.length] }]}>
       <Text style={[styles.posterText, size === 'lg' && { fontSize: 36 }]}>{initials}</Text>
-      <Text style={styles.posterIcon}>🎬</Text>
     </View>
   );
 }
@@ -174,7 +171,6 @@ export const styles = StyleSheet.create({
   },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
   centerText: { color: colors.textMuted, textAlign: 'center', marginTop: spacing.sm, fontSize: 15 },
-  emoji: { fontSize: 44 },
   badge: { minWidth: 28, paddingHorizontal: 6, height: 22, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: '#fff', fontWeight: '800', fontSize: 12 },
   chip: {
@@ -190,5 +186,4 @@ export const styles = StyleSheet.create({
   chipText: { color: colors.text, fontWeight: '600' },
   poster: { borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   posterText: { color: '#fff', fontSize: 24, fontWeight: '800', letterSpacing: 1 },
-  posterIcon: { position: 'absolute', bottom: 6, right: 6, fontSize: 12 },
 });

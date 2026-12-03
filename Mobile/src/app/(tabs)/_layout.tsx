@@ -1,39 +1,51 @@
 import { Redirect, Tabs, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, Text } from 'react-native';
+import { Alert, Platform, Pressable, Text } from 'react-native';
 import { Loading } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useMovieNotifications, useNotificationTap } from '../../notifications/useMovieNotifications';
-import { colors, spacing } from '../../theme';
-
-function TabIcon({ emoji, focused }: { emoji: string; focused: boolean }) {
-  return <Text style={{ fontSize: 20, opacity: focused ? 1 : 0.55 }}>{emoji}</Text>;
-}
+import { colors, radius, spacing } from '../../theme';
 
 function LogoutButton() {
   const { logout, user } = useAuth();
   const { clear } = useCart();
+
+  const signOut = () => {
+    clear();
+    void logout(); // sem usuário, o layout redireciona para /login
+  };
+
+  const confirmSignOut = () => {
+    const message = `Deseja sair da conta ${user?.email ?? ''}?`;
+    // Alert.alert com botões não aparece na web
+    if (Platform.OS === 'web') {
+      if (window.confirm(message)) signOut();
+      return;
+    }
+    Alert.alert('Sair', message, [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Sair', style: 'destructive', onPress: signOut },
+    ]);
+  };
+
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel="Sair da conta"
       hitSlop={8}
-      style={{ paddingHorizontal: spacing.lg }}
-      onPress={() =>
-        Alert.alert('Sair', `Deseja sair da conta ${user?.email ?? ''}?`, [
-          { text: 'Cancelar', style: 'cancel' },
-          {
-            text: 'Sair',
-            style: 'destructive',
-            onPress: () => {
-              clear();
-              void logout();
-            },
-          },
-        ])
-      }
+      onPress={confirmSignOut}
+      style={({ pressed }) => ({
+        marginRight: spacing.lg,
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.xs,
+        borderRadius: radius.md,
+        borderWidth: 1,
+        borderColor: colors.primary,
+        opacity: pressed ? 0.7 : 1,
+      })}
     >
-      <Text style={{ color: colors.textMuted, fontWeight: '600' }}>Sair</Text>
+      <Text style={{ color: colors.primary, fontWeight: '700' }}>Sair</Text>
     </Pressable>
   );
 }
@@ -59,6 +71,9 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
+        // abas só com texto, sem ícone
+        tabBarIconStyle: { display: 'none' },
+        tabBarLabelStyle: { fontSize: 13, fontWeight: '600' },
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
@@ -66,27 +81,16 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: 'Filmes',
-          headerTitle: `Olá, ${user.name?.split(' ')[0] ?? 'cinéfilo'} 👋`,
-          tabBarIcon: ({ focused }) => <TabIcon emoji="🎬" focused={focused} />,
+          headerTitle: `Olá, ${user.name?.split(' ')[0] ?? 'cinéfilo'}`,
         }}
       />
-      <Tabs.Screen
-        name="sessoes"
-        options={{ title: 'Sessões', tabBarIcon: ({ focused }) => <TabIcon emoji="🕒" focused={focused} /> }}
-      />
-      <Tabs.Screen
-        name="lanches"
-        options={{ title: 'Lanches', tabBarIcon: ({ focused }) => <TabIcon emoji="🍿" focused={focused} /> }}
-      />
-      <Tabs.Screen
-        name="compras"
-        options={{ title: 'Compras', headerTitle: 'Minhas compras', tabBarIcon: ({ focused }) => <TabIcon emoji="🎟️" focused={focused} /> }}
-      />
+      <Tabs.Screen name="sessoes" options={{ title: 'Sessões' }} />
+      <Tabs.Screen name="lanches" options={{ title: 'Lanches' }} />
+      <Tabs.Screen name="compras" options={{ title: 'Compras', headerTitle: 'Minhas compras' }} />
       <Tabs.Screen
         name="avisos"
         options={{
           title: 'Avisos',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="🔔" focused={focused} />,
           tabBarBadge: unread > 0 ? unread : undefined,
         }}
         listeners={{ focus: () => setUnread(0) }}

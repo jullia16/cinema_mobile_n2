@@ -73,7 +73,7 @@ export default function SeatSelectionScreen() {
                 chosen.map(([seatNumber, type]) => ({ seatNumber, type })),
               );
               setSelected(new Map());
-              Alert.alert('Compra confirmada! 🎉', 'Seus ingressos estão em Minhas compras.', [
+              Alert.alert('Compra confirmada!', 'Seus ingressos estão em Minhas compras.', [
                 { text: 'Ver ingressos', onPress: () => router.dismissTo('/compras') },
               ]);
             } catch (err) {

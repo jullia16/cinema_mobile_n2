@@ -40,7 +40,6 @@ export default function LoginScreen() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
           <View style={styles.brand}>
-            <Text style={styles.logo}>🎬</Text>
             <Text style={styles.title}>CineApp</Text>
             <Text style={styles.subtitle}>Filmes, sessões, ingressos e lanches na palma da mão</Text>
           </View>
@@ -88,7 +87,6 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: { flexGrow: 1, justifyContent: 'center', padding: spacing.xl },
   brand: { alignItems: 'center', marginBottom: spacing.xl * 1.5 },
-  logo: { fontSize: 56 },
   title: { color: colors.text, fontSize: 32, fontWeight: '800', marginTop: spacing.sm },
   subtitle: { color: colors.textMuted, textAlign: 'center', marginTop: spacing.xs },
   formError: {

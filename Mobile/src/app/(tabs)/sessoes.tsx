@@ -32,7 +32,7 @@ export default function SessionsScreen() {
       contentContainerStyle={{ padding: spacing.lg, flexGrow: 1 }}
       stickySectionHeadersEnabled={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.primary} />}
-      ListEmptyComponent={<EmptyState emoji="🕒" title="Nenhuma sessão programada" subtitle="Volte mais tarde!" />}
+      ListEmptyComponent={<EmptyState title="Nenhuma sessão programada" subtitle="Volte mais tarde!" />}
       renderSectionHeader={({ section }) => <Text style={styles.day}>{section.title}</Text>}
       ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
       renderItem={({ item }) => {

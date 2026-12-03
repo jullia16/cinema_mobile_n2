@@ -11,7 +11,6 @@ export function formatSessionDate(iso: string) {
   return `${WEEKDAYS[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)} às ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-/** "28/11/2026 19:30" */
 export function formatDateTime(iso: string) {
   const d = new Date(iso);
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -25,7 +24,6 @@ export function formatDuration(minutes: number) {
 
 export const ratingLabel = (rating: string) => (rating === 'L' ? 'Livre' : `${rating} anos`);
 
-/** Chave de dia (AAAA-MM-DD) no fuso local, para agrupar sessões. */
 export function dayKey(iso: string) {
   const d = new Date(iso);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

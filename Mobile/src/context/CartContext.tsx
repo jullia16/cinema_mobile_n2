@@ -19,7 +19,6 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 const MAX_PER_ITEM = 20;
 
-/** Carrinho de lanches/combos (fica só na memória do app). */
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 

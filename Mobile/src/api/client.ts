@@ -3,20 +3,13 @@ import { Platform } from 'react-native';
 
 const API_PORT = 3001;
 
-/**
- * Descobre a URL da API:
- * 1. EXPO_PUBLIC_API_URL (arquivo Mobile/.env), se definida;
- * 2. senão, usa o mesmo IP do computador que está rodando o `expo start`
- *    (o celular já está acessando esse IP para baixar o app), na porta 3001.
- */
 function resolveBaseUrl() {
   const fromEnv = process.env.EXPO_PUBLIC_API_URL;
   if (fromEnv) return fromEnv.replace(/\/+$/, '');
 
   const host = Constants.expoConfig?.hostUri?.split(':')[0];
   if (host) return `http://${host}:${API_PORT}`;
-
-  // emulador Android enxerga o computador como 10.0.2.2
+  
   return Platform.OS === 'android' ? `http://10.0.2.2:${API_PORT}` : `http://localhost:${API_PORT}`;
 }
 
@@ -86,7 +79,6 @@ function safeJson(text: string): unknown {
   }
 }
 
-/** O NestJS devolve { message: string | string[] } nos erros. */
 function extractMessage(data: unknown): string | null {
   if (data && typeof data === 'object' && 'message' in data) {
     const { message } = data as { message: unknown };
@@ -99,6 +91,7 @@ function extractMessage(data: unknown): string | null {
 export const api = {
   get: <T>(path: string) => request<T>('GET', path),
   post: <T>(path: string, body?: unknown) => request<T>('POST', path, body),
+  delete: <T = void>(path: string) => request<T>('DELETE', path),
 };
 
 export const errorMessage = (err: unknown) => (err instanceof Error ? err.message : 'Erro inesperado');
