@@ -10,16 +10,6 @@ interface Subscription {
   handler: MessageHandler;
 }
 
-/**
- * Wrapper simples do kafkajs.
- *
- * - Produtores chamam `publish(topic, payload)`.
- * - Consumidores se registram com `subscribe(topic, groupId, handler)` no `onModuleInit`;
- *   a conexão de fato acontece no `onApplicationBootstrap`, depois que todos se registraram.
- *
- * Se `KAFKA_BROKERS` não estiver definido ou o broker estiver fora do ar, a API continua
- * funcionando: `publish` devolve `false` e quem chamou decide o que fazer (fallback).
- */
 @Injectable()
 export class KafkaService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(KafkaService.name);

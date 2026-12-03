@@ -8,7 +8,6 @@ import { formatDateTime } from '../../format';
 import { useApi } from '../../hooks/useApi';
 import { colors, radius, spacing } from '../../theme';
 
-/** Alert.alert com botões não aparece na web, então usa window.confirm lá. */
 function confirmAction(title: string, message: string, confirmLabel: string, onConfirm: () => void) {
   if (Platform.OS === 'web') {
     if (window.confirm(message)) onConfirm();

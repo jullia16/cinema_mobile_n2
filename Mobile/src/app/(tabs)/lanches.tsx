@@ -8,7 +8,6 @@ import { formatMoney } from '../../format';
 import { useApi } from '../../hooks/useApi';
 import { colors, radius, spacing } from '../../theme';
 
-// combos primeiro
 const CATEGORY_ORDER = ['Combo', 'Pipoca', 'Bebida', 'Doce', 'Salgado'];
 
 export default function FoodsScreen() {

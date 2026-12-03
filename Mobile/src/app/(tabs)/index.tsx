@@ -19,7 +19,7 @@ export default function MoviesScreen() {
     for (const s of sessions) {
       if (new Date(s.date).getTime() > now) upcoming.set(s.movieId, (upcoming.get(s.movieId) ?? 0) + 1);
     }
-    // filmes com sessão disponível aparecem primeiro
+
     const sorted = [...movies].sort(
       (a, b) => Number(upcoming.has(b.id)) - Number(upcoming.has(a.id)) || a.title.localeCompare(b.title),
     );

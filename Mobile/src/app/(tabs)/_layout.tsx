@@ -13,7 +13,7 @@ function LogoutButton() {
 
   const signOut = () => {
     clear();
-    void logout(); // sem usuário, o layout redireciona para /login
+    void logout(); 
   };
 
   const confirmSignOut = () => {
